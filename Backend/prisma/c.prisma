@@ -1,0 +1,66 @@
+// paste into schema.prisma (below existing models)
+model Review {
+  id                     Int       @id @default(autoincrement())
+  serviceProviderPageId  Int
+  serviceProviderPage    serviceproviderprofilepage @relation(fields: [serviceProviderPageId], references: [id])
+  bookingId              Int?      // optional, used to mark Verified Purchase
+  booking                Bookings? @relation(fields: [bookingId], references: [id])
+  userId                 Int
+  user                   Client    @relation(fields: [userId], references: [id])
+  rating                 Int       @default(5) // 1..5
+  title                  String?   @db.VarChar(200)
+  comment                String    @db.Text
+  charCount              Int
+  isVerified             Boolean   @default(false) // true if booking exists and completed
+  helpfulCount           Int       @default(0)
+  notHelpfulCount        Int       @default(0)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  ReviewHelpful          ReviewHelpful[]
+
+  @@index([serviceProviderPageId])
+  @@index([userId])
+}
+
+model ReviewHelpful {
+  id        Int     @id @default(autoincrement())
+  reviewId  Int
+  review    Review  @relation(fields: [reviewId], references: [id])
+  userId    Int
+  user      Client  @relation(fields: [userId], references: [id])
+  isHelpful Boolean
+  createdAt DateTime @default(now())
+
+  @@unique([reviewId, userId]) // one vote per user per review
+}
+
+// add summary fields to serviceproviderprofilepage
+model serviceproviderprofilepage {
+  id              Int                                @id @default(autoincrement())
+  tagline         String                             @db.VarChar(350)
+  profile_picture String?                            @db.VarChar(255)
+  business_name   String                             @db.VarChar(255)
+  contact_1       String                             @db.VarChar(50)
+  contact_2       String?                            @db.VarChar(50)
+  whatsapp        String?                            @db.VarChar(50)
+  email           String?                            @unique(map: "ServiceProviderProfilePage_email_key") @db.VarChar(100)
+  street          String                             @db.VarChar(255)
+  area            String                             @db.VarChar(100)
+  city            String                             @db.VarChar(100)
+  state           String                             @db.VarChar(100)
+  country         String                             @db.VarChar(100)
+  postal_code     String                             @db.VarChar(20)
+  home_services   Boolean?                           @default(false)
+  is_subcribed    Boolean?                           @default(false)
+  is_verified     Boolean?                           @default(false)
+  payment         Boolean?                           @default(false)
+  status          serviceproviderprofilepage_status? @default(REQUESTED)
+  Bokkings        Bookings[]
+  // new relation
+  reviews         Review[] 
+
+  // summary fields
+  avgRating       Float?    @default(0)
+  totalReviews    Int       @default(0)
+}

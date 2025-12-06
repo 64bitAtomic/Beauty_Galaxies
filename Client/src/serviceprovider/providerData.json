@@ -1,0 +1,81 @@
+{
+    
+  "basicInfo": {
+    "id": 6,
+    "tagline": "Mining cutting edge technology ",
+    "profile_picture": "1759637519192.png",
+    "business_name": "SwitfProsper Technologies",
+    "contact_1": "9786756341",
+    "contact_2": "+91987765432",
+    "whatsapp": "+91987765432",
+    "email": "mm@gmail.com",
+    "street": "123 Main Street",
+    "area": "Up Town ",
+    "city": "bhopal",
+    "state": "MP",
+    "country": "India",
+    "postal_code": "463038",
+    "home_services": true,
+    "payment": false,
+    "is_verified": false,
+    "status": "REQUESTED",
+    "is_subcribed": false,
+    "ratingAvg": 4,
+    "ratingCount": 123
+  },
+  "services": [1, 2, 3, 4, 5],
+  "subcategories": [1, 2, 5, 6, 7, 8, 10, 12, 13],
+  "availability": [
+    {
+      "day": "Monday",
+      "start": "01:00",
+      "end": "22:00"
+    },
+    {
+      "day": "Tuesday",
+      "start": "02:00",
+      "end": "21:00"
+    },
+    {
+      "day": "Wednesday",
+      "start": "03:00",
+      "end": "20:00"
+    },
+    {
+      "day": "Thursday",
+      "start": "04:00",
+      "end": "19:30"
+    },
+    {
+      "day": "Saturday",
+      "start": "05:00",
+      "end": "18:00"
+    }
+  ],
+  "portfolio": {
+    "description": "A compelling software company \"About Us\" page introduces the company's origin story, mission, and values, clearly states who they serve and the problem they solve, and showcases their expertise and credibility through team introductions, client testimonials, and key achievements. Including visuals, a strong call to action, and a genuine brand voice that humanizes the company helps build trust and connect with potential customers. ",
+    "gallery": [
+      {
+        "image_url": "1759637628844.png"
+      },
+      {
+        "image_url": "1759637628863.png"
+      },
+      {
+        "image_url": "1759637628885.png"
+      }
+    ],
+    "awards": [
+      {
+        "title": "Award 1",
+        "file": "1759638536710.jpg",
+        "file_type": "image"
+      },
+      {
+        "title": "Awrard 2",
+        "file": "1759638536713.pdf",
+        "file_type": "pdf"
+      }
+    ]
+  }
+}

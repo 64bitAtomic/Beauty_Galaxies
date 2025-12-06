@@ -1,0 +1,347 @@
+// FAQ Knowledge Base - Chunk 1 (1-150)
+const faq = [
+    // Greetings
+    { question: "hello", answer: "Hello! Welcome to Beauty Galaxies 👋. How can we assist you today?" },
+    { question: "hi", answer: "Hi there! 😊 Need help booking a service or exploring our platform?" },
+    { question: "hey", answer: "Hey! 👋 Looking for beauty services or professional subscriptions?" },
+    { question: "good morning", answer: "Good morning! 🌞 How can we make your day beautiful today?" },
+    { question: "good afternoon", answer: "Good afternoon! ☀️ Ready to explore our beauty services?" },
+    { question: "good evening", answer: "Good evening! 🌙 Looking for professional beauty services today?" },
+    { question: "good night", answer: "Good night! 🌜 Don’t forget to check our services for tomorrow 😊." },
+    { question: "how are you", answer: "I’m doing great! 😄 How can I help you with Beauty Galaxies today?" },
+    { question: "thanks", answer: "You're welcome! 💖 Let us know if you have any other questions." },
+    { question: "thank you", answer: "You're welcome! 💖 We're always here to assist you." },
+
+    // Platform & Registration
+    { question: "register client", answer: "Clients can sign up using Google Sign-In or by creating a new account on our platform 📝." },
+    { question: "register professional", answer: "Professionals can register via the 'Professionals' section, complete their profile, and purchase a subscription 💼." },
+    { question: "signup", answer: "You can sign up using Google or email to access our platform services ✨." },
+    { question: "login", answer: "Use your email or Google account to log in and start booking or managing services 🔐." },
+    { question: "client login", answer: "Clients can login to book services, check wallet, and track referrals 📅." },
+    { question: "professional login", answer: "Professionals can login to manage subscriptions, bookings, and wallet balance 💳." },
+    { question: "subscription required", answer: "Professionals need a subscription to appear on the platform; clients don’t need a subscription." },
+    { question: "subscription", answer: "Subscriptions give professionals visibility, promotions, and other benefits ✨." },
+    { question: "first subscription bonus", answer: "When a professional subscribes for the first time, they get a 50 SAR Cashback Bonus 🎁 for future subscriptions." },
+    { question: "subscription benefits", answer: "Benefits include profile listing, promotion on homepage, and access to client bookings 💎." },
+
+    // Services
+    { question: "services", answer: "We offer a variety of beauty services including hair styling, makeup, skincare, and spa treatments 💇‍♀️💅." },
+    { question: "service list", answer: "Check our website for full service list including hair, makeup, nails, skincare, and spa ✨." },
+    { question: "book service", answer: "You can book an appointment directly from the 'Book Now' section 📅." },
+    { question: "booking", answer: "Clients can book professionals online after signing in or signing up." },
+    { question: "appointment", answer: "Schedule your appointment with your preferred professional at your convenience 📌." },
+    { question: "reschedule", answer: "Clients can reschedule appointments from the 'My Bookings' section before the service date 🔄." },
+    { question: "cancel booking", answer: "Clients can cancel appointments following our cancellation policy ⏰." },
+    { question: "booking rules", answer: "Booking requires sign-in. Payments can be online or cash. Wallet cashback applies for eligible bookings 💳." },
+    { question: "booking payment", answer: "Clients can pay online (service + platform + payment fees) or cash (with handling fee) 💵." },
+    { question: "service price", answer: "Prices vary per service; check the 'Book Now' section for updated charges." },
+
+    // Wallet & Cashback Basics
+    { question: "wallet", answer: "Wallet balance is the withdrawable amount earned by professionals or cashback earned by clients 💳." },
+    { question: "bonus wallet", answer: "Bonus wallet is special non-withdrawable credit earned by professionals when they subscribe for the first time 🎁." },
+    { question: "cashback", answer: "Clients earn cashback for first and subsequent bookings, which can be used in next booking 💰." },
+    { question: "first booking cashback", answer: "First-time client gets 40% of service charge as cashback in wallet 💵." },
+    { question: "subsequent booking cashback", answer: "From second booking onwards, clients get 10% up to 10 SAR as a scratch card or 5% assured cashback 💳." },
+    { question: "use wallet", answer: "Wallet cashback can be used in next booking proportionally to service amount used 🛍️." },
+    { question: "withdraw wallet", answer: "Professionals can withdraw wallet balance after 200 SAR, 5% withdrawal charge applies 💳." },
+    { question: "professional wallet", answer: "After client booking, 1% of service charge + 25% of platform fee goes to professional's wallet 💼." },
+    { question: "bonus vs wallet", answer: "Bonus wallet is non-withdrawable; regular wallet is withdrawable once conditions are met 💰." },
+    { question: "wallet rules", answer: "Wallet can be used for next subscription or booking depending on type (bonus or cashback) ✨." },
+
+    // Payments
+    { question: "online payment", answer: "Clients pay service + platform fee + payment gateway fee online; professionals receive their earnings after deductions 💳." },
+    { question: "cash payment", answer: "Clients paying cash need to pay an extra 5 SAR handling fee; professionals still pay charges from wallet if required 💵." },
+    { question: "platform fee", answer: "Platform fee is 11 SAR per booking + 2.9 SAR payment gateway fee 💰." },
+    { question: "service charge transfer", answer: "Service charge minus 1% goes to professional bank account; 1% + 25% platform fee goes to wallet 💼." },
+    { question: "payment rules", answer: "All transactions go through the company account before reaching professionals or wallets 💳." },
+    { question: "payment process", answer: "Payment first reaches company account, then service charges and wallet amounts are distributed based on rules 🔄." },
+    { question: "cash handling fee", answer: "Cash payments incur a 5 SAR handling fee payable by the client 💵." },
+    { question: "professional earnings", answer: "Professionals earn service charge minus 1% in bank + wallet credits from platform fee and service charge 💰." },
+    { question: "client payment", answer: "Clients can pay using online payment or cash according to booking terms 💳." },
+    { question: "refund", answer: "Refunds processed within 5–7 business days depending on payment method 💳." },
+
+    // Referrals
+    { question: "referral", answer: "Clients can earn up to 100 SAR when their referred friends make bookings 🎉." },
+    { question: "referral cashback", answer: "Cashback from referrals goes to client's wallet, usable in next booking 💰." },
+    { question: "referral rules", answer: "Rewards are given for up to 10 bookings per referred client, based on our terms ✨." },
+    { question: "referral example", answer: "If a referred client makes first booking, original client earns cashback in wallet 💵." },
+    { question: "invite friend", answer: "Invite friends using your referral code and earn rewards when they book services 👭." },
+    { question: "referral program", answer: "Referral program helps clients earn wallet credits up to 100 SAR by referring others 💰." },
+
+    // Platform Navigation
+    { question: "homepage", answer: "Homepage shows featured professionals, services, and offers available today 🏠." },
+    { question: "my account", answer: "Clients and professionals can update profiles, view wallet, and check bookings from 'My Account' section 📝." },
+    { question: "profile update", answer: "Update your personal details, service details, or profile picture under 'My Account' ✨." },
+    { question: "my bookings", answer: "View upcoming and past appointments, reschedule or cancel from 'My Bookings' section 📅." },
+    { question: "search professional", answer: "Search for professionals based on service type, location, or rating 🔍." },
+    { question: "professional profile", answer: "View professional's details, services, and ratings before booking 👩‍🎨." },
+    { question: "service details", answer: "Service page shows price, duration, professional details, and booking options 💇‍♀️." },
+    { question: "faq", answer: "You can check frequently asked questions for guidance on platform, bookings, payments, and wallet 💡." },
+    { question: "support", answer: "Contact us at support@beautygalaxies.com or +91 9876543210 📧📞." },
+
+    // Examples
+    { question: "first booking example", answer: "If a client books 100 SAR service online, pays 113.9 SAR, they get 40 SAR cashback, professional receives 99 SAR + 3.75 SAR wallet 💵." },
+    { question: "subscription bonus example", answer: "A professional buying 499 SAR subscription gets 50 SAR in bonus wallet for next subscription 🎁." },
+    { question: "wallet use example", answer: "Client with 40 SAR wallet books 100 SAR service, can use up to 10 SAR from wallet 💳." },
+
+    // Miscellaneous Keywords
+    { question: "availability", answer: "Professional availability depends on their schedule; check 'Book Now' for slots ⏰." },
+    { question: "schedule", answer: "Clients can select available time slots while booking a service 📅." },
+    { question: "rating", answer: "Clients can rate professionals after service completion ⭐." },
+    { question: "review", answer: "Leave a review after service to help others choose professionals 🌟." },
+    { question: "feedback", answer: "Feedback helps improve service quality; submit via 'My Bookings' section 📝." },
+    { question: "contact us", answer: "Reach us at support@beautygalaxies.com or call +91 9876543210 📧📞." },
+    { question: "help", answer: "We’re here to help! Use chat or FAQ for guidance 💡." },
+    { question: "customer support", answer: "Contact support for any platform, booking, or payment issues 📞." },
+    { question: "terms", answer: "Read our terms and conditions on the website before using the platform 📄." },
+    { question: "policy", answer: "Check our privacy and refund policies for details on wallet, bookings, and payments 🔒." },
+
+    { question: "book now", answer: "Use the 'Book Now' button to select your service, professional, and available time slot 📅." },
+    { question: "make appointment", answer: "Clients can make appointments by selecting a service, professional, and payment method 💇‍♀️." },
+    { question: "schedule appointment", answer: "Select available time slots and confirm booking to schedule your appointment ⏰." },
+    { question: "booking steps", answer: "Sign in → Choose service → Select professional → Pick date & time → Make payment → Confirm booking ✅." },
+    { question: "book service online", answer: "Clients can book services online with instant confirmation and wallet cashback 💳." },
+    { question: "online booking", answer: "Online booking ensures secure payment, wallet cashback, and professional notification 🌐." },
+    { question: "cash booking", answer: "Cash payments incur 5 SAR handling fee; booking confirmed after payment 💵." },
+    { question: "booking confirmation", answer: "You will receive a confirmation notification after completing the booking process 📩." },
+    { question: "reschedule booking", answer: "Reschedule your appointment before service time from 'My Bookings' 🔄." },
+    { question: "cancel booking", answer: "Cancel appointments following cancellation rules; online payments follow refund policies 🔙." },
+
+    // Payment Rules
+    { question: "service charge", answer: "Service charge is the cost of the chosen service, paid by client to company first 💰." },
+    { question: "platform fee charge", answer: "Platform fee is 11 SAR per booking + 2.9 SAR payment gateway fee 💳." },
+    { question: "payment gateway fee", answer: "A fixed 2.9 SAR fee is applied for online payments 💻." },
+    { question: "online payment process", answer: "Client pays service + platform + gateway fees online; company distributes earnings to professional 💵." },
+    { question: "cash payment process", answer: "Client pays service + 5 SAR cash handling; professional pays platform fees from wallet if required 💰." },
+    { question: "payment to professional", answer: "Service charge minus 1% transferred to professional's bank; wallet gets 1% + 25% platform fee 💼." },
+    { question: "wallet credit", answer: "1% of service + 25% platform fee goes to professional wallet, withdrawable later 💳." },
+    { question: "first booking payment", answer: "Client pays total including fees; receives 40% cashback in wallet 💰." },
+    { question: "subsequent booking payment", answer: "Client pays service + fees; earns 10% up to 10 SAR or 5% assured cashback 💵." },
+    { question: "cash handling fee", answer: "Cash payment requires 5 SAR handling fee payable by client 💵." },
+    { question: "payment rules", answer: "All payments go to company account before distribution; wallet and bank transfers follow defined rules 🔄." },
+
+    // Service Charge Examples
+    { question: "example online payment", answer: "Booking a 100 SAR service online: pay 113.9 SAR (100+11+2.9), get 40 SAR wallet cashback, professional receives 99 SAR + 3.75 SAR wallet 💰." },
+    { question: "example cash payment", answer: "Booking 100 SAR service with cash: pay 105 SAR (100+5 handling), professional pays platform fees from wallet 💵." },
+    { question: "service deduction", answer: "1% of service charge deducted from bank transfer, added to professional wallet 💳." },
+    { question: "platform fee distribution", answer: "25% of platform fee credited to professional wallet after booking 💼." },
+
+    // Refunds & Cancellations
+    { question: "refund process", answer: "Refunds processed in 5–7 business days based on original payment method 💳." },
+    { question: "cancel appointment", answer: "Clients can cancel appointments before service; online payments refunded to wallet/bank as per rules 🔄." },
+    { question: "reschedule appointment", answer: "Reschedule bookings before service date from 'My Bookings' section 📅." },
+    { question: "cancel online booking", answer: "Online booking cancellations processed according to refund policy 💰." },
+    { question: "cancel cash booking", answer: "Cash bookings follow handling fee rules; wallet adjusted if needed 💵." },
+    { question: "refund time", answer: "Refunds take 5–7 business days depending on payment gateway and bank 💳." },
+    { question: "partial refund", answer: "Partial refunds may apply for rescheduled or canceled services; wallet adjusted accordingly 🔄." },
+
+    // Professional Earnings Examples
+    { question: "professional earning example", answer: "Service of 100 SAR online: 99 SAR to bank, 1% + 25% platform fee (3.75 SAR) in wallet 💼." },
+    { question: "subscription bonus example", answer: "Professional subscribing for first time gets 50 SAR bonus in bonus wallet 🎁." },
+    { question: "wallet use example", answer: "Wallet can be used for next subscription or partially for booking depending on balance 💳." },
+
+    // Miscellaneous Booking Keywords
+    { question: "available slots", answer: "Available time slots displayed during booking; choose one before confirmation ⏰." },
+    { question: "service time", answer: "Each service shows expected duration; select suitable slot during booking ⏱️." },
+    { question: "professional availability", answer: "Availability depends on professional’s schedule; online booking shows real-time slots 📅." },
+    { question: "confirm booking", answer: "Confirm booking after selecting service, professional, date & time, and payment method ✅." },
+    { question: "booking notification", answer: "Both client and professional receive booking confirmation via platform notifications 📩." },
+    { question: "booking history", answer: "Check past and upcoming bookings in 'My Bookings' section 📝." },
+    { question: "booking reminder", answer: "Clients get reminders before appointment time ⏰." },
+    { question: "payment confirmation", answer: "Online payments confirmed instantly; cash payments confirmed after receipt 💳." },
+    { question: "booking rules", answer: "Bookings require sign-in; fees and wallet rules apply based on payment method 💼." },
+    { question: "edit booking", answer: "Clients can edit bookings before service date; changes follow platform rules 🔄." },
+
+    // Edge Case Keywords
+    { question: "late cancellation", answer: "Late cancellations may not receive full refund; wallet adjusted per policy ⏳." },
+    { question: "missed appointment", answer: "Missed appointments follow no-show policy; wallet and fees adjusted accordingly 🚫." },
+    { question: "partial payment", answer: "Partial wallet use allowed for booking; remaining paid via online/cash 💳." },
+    { question: "payment failure", answer: "If online payment fails, booking not confirmed; try again or use alternative payment 🔄." },
+    { question: "service not available", answer: "If service not available at chosen slot, pick another slot or professional 🗓️." },
+    { question: "professional not available", answer: "Select another available professional if chosen one is not free ⏰." },
+    { question: "duplicate booking", answer: "Platform prevents duplicate bookings for same service and time slot 🚫." },
+    { question: "booking limit", answer: "Clients can book multiple services; each service follows wallet and payment rules 💼." },
+    { question: "wallet insufficient", answer: "If wallet balance insufficient, pay remaining amount via online/cash 💳." },
+    { question: "bonus not applied", answer: "Bonus wallet automatically applied for next subscription; cannot withdraw 🎁." },
+
+    // Client Examples
+    { question: "first client booking", answer: "First-time client booking 100 SAR service: pays 113.9 SAR online, gets 40 SAR cashback 💰." },
+    { question: "second booking client", answer: "Second booking: pay service + fees, earn 10% cashback up to 10 SAR or 5% assured 💳." },
+    { question: "cashback usage example", answer: "Wallet cashback can be partially used; remaining paid via online/cash 💵." },
+    { question: "wallet limit", answer: "Wallet usage capped by service amount; cannot exceed service price 💳." },
+
+    // Professional Examples
+    { question: "professional wallet example", answer: "Service of 100 SAR: 99 SAR bank + 3.75 SAR wallet; bonus wallet unchanged 💼." },
+    { question: "professional withdraw", answer: "Withdraw wallet once balance exceeds 200 SAR; 5% charge applies 💳." },
+    { question: "bonus vs wallet example", answer: "Bonus wallet 50 SAR, cannot withdraw; wallet 3.75 SAR, withdrawable when conditions met 💰." },
+
+    // Misc Payment Keywords
+    { question: "service payout", answer: "Service charge paid to professional bank after deductions; wallet receives 1% + 25% platform fee 💼." },
+    { question: "platform payout", answer: "Company receives service + platform + payment fees; distributes as per rules 💳." },
+    { question: "cashback rules", answer: "Cashback applied to client wallet based on first or subsequent bookings 💵." },
+    { question: "payment issues", answer: "Contact support for any failed payment or refund issues 📞." },
+    { question: "payment help", answer: "Support available for wallet, online, or cash payment queries 💡." },
+
+    // Additional Keywords
+    { question: "service refund", answer: "Refund processed to original payment or wallet depending on payment method 💳." },
+    { question: "booking refund", answer: "Refund applies when client cancels as per policy; wallet adjusted accordingly 🔄." },
+    { question: "reschedule fee", answer: "No extra fee if rescheduled before service date; fees apply if late ⏰." },
+    { question: "service unavailable", answer: "Choose another slot or professional if service not available 🗓️." },
+    { question: "time slot", answer: "Available time slots displayed during booking; choose and confirm ⏱️." },
+    { question: "appointment duration", answer: "Service page shows expected duration; schedule accordingly ⏳." },
+    { question: "booking assistance", answer: "Use chat or contact support for help booking services 💬." },
+    { question: "wallet adjustment", answer: "Wallet updated after booking completion; includes cashback and platform fees 💳." },
+    { question: "bonus adjustment", answer: "Bonus wallet credited only after first subscription; cannot be withdrawn 🎁." },
+    { question: "cashback balance", answer: "Shows available wallet amount for next booking usage 💵." },
+
+    { question: "referral program", answer: "Clients can earn up to 100 SAR by referring friends who make bookings 🎉." },
+    { question: "invite friends", answer: "Use your referral code to invite friends and earn wallet credits when they book services 👭." },
+    { question: "referral rewards", answer: "Rewards credited to wallet when referred friends complete bookings 💳." },
+    { question: "referral cashback", answer: "Cashback from referrals goes directly into your wallet and can be used for next bookings 💰." },
+    { question: "referral limit", answer: "Referral rewards apply for up to 10 bookings per referred client ✨." },
+    { question: "referral code", answer: "Share your referral code with friends to earn rewards when they book services 📲." },
+    { question: "referral example", answer: "Refer a friend; when they make their first booking, you get wallet credit as per platform rules 💵." },
+    { question: "referral tracking", answer: "Track referral bookings and rewards in the 'My Referrals' section 📊." },
+    { question: "referral wallet", answer: "Wallet balance increases with referral rewards; usable for bookings or subscriptions 💳." },
+    { question: "referral help", answer: "Contact support if referral rewards do not appear in your wallet 📞." },
+
+    // Wallet Advanced Rules
+    { question: "wallet rules", answer: "Wallet can store cashback, platform fees, and professional earnings; usage follows platform policies 💳." },
+    { question: "bonus wallet rules", answer: "Bonus wallet is non-withdrawable and can only be used for future subscription purchases 🎁." },
+    { question: "wallet usage limit", answer: "Wallet can only cover part of service amount; excess paid via online/cash 💵." },
+    { question: "wallet partial use", answer: "If service cost exceeds wallet, remaining amount must be paid using other payment methods 💳." },
+    { question: "wallet transfer", answer: "Wallet balance is for platform use only; cannot be transferred to bank account directly 💼." },
+    { question: "wallet update", answer: "Wallet updated after service completion; includes cashback, platform fee share, and bonuses 💰." },
+    { question: "wallet withdrawal", answer: "Withdrawable wallet balance must exceed 200 SAR; 5% withdrawal charge applies 💳." },
+    { question: "wallet credit example", answer: "Professional earns 1% of service + 25% platform fee into wallet; withdrawable per rules 💼." },
+    { question: "bonus wallet example", answer: "50 SAR bonus credited after first subscription; only usable for next subscription purchase 🎁." },
+    { question: "wallet not enough", answer: "If wallet insufficient, remaining payment required via online or cash 💵." },
+
+    // First-Time Booking Bonuses
+    { question: "first booking bonus", answer: "Clients get 40% cashback for first booking online; credited to wallet 💰." },
+    { question: "first booking example", answer: "Book 100 SAR service first time online: pay 113.9 SAR; get 40 SAR wallet cashback 💳." },
+    { question: "subsequent booking bonus", answer: "From second booking onwards: 10% cashback up to 10 SAR or 5% assured cashback 💵." },
+    { question: "cashback example", answer: "Client wallet example: 40 SAR available, uses 10 SAR for next booking; remainder paid online 💳." },
+    { question: "bonus usage rules", answer: "Bonus wallet only for subscription purchases; cannot be used for client bookings 🎁." },
+    { question: "wallet usage example", answer: "Booking cost 100 SAR, wallet 40 SAR: can use 10 SAR, remaining 90 SAR paid via online/cash 💵." },
+    { question: "first booking wallet", answer: "Wallet credited instantly after first online payment; can use for next bookings 💳." },
+    { question: "cashback wallet", answer: "Wallet balance increases with each eligible booking; cannot exceed service price 💰." },
+    { question: "wallet bonus distinction", answer: "Bonus wallet = non-withdrawable, Cashback wallet = withdrawable after conditions met 💼." },
+    { question: "wallet examples", answer: "Wallet credited with 1% of service + 25% platform fee for professionals; clients get cashback as per booking rules 💳." },
+
+    // Subscription Bonuses & Examples
+    { question: "subscription bonus", answer: "Professionals get 50 SAR bonus on first subscription 🎁." },
+    { question: "subscription bonus rules", answer: "Bonus wallet can only be used for future subscription payments; not withdrawable 💼." },
+    { question: "subscription example", answer: "499 SAR subscription: 50 SAR bonus credited to bonus wallet 🎁." },
+    { question: "subscription benefits", answer: "Subscription provides platform listing, promotion, and access to client bookings ✨." },
+    { question: "subscription wallet", answer: "Bonus wallet credited only for first subscription; future subscriptions can use bonus 💳." },
+    { question: "subscription usage", answer: "Bonus wallet applied automatically during next subscription purchase 🎁." },
+    { question: "subscription rules", answer: "Professional must complete profile and pay subscription to appear on platform 💼." },
+    { question: "subscription payment", answer: "Pay subscription online; bonus wallet credited after successful payment 💳." },
+    { question: "subscription renewal", answer: "Use bonus wallet for partial payment during subscription renewal 💰." },
+    { question: "subscription FAQ", answer: "Check FAQ for detailed subscription rules, bonus wallet, and payment procedures 💡." },
+
+    // Edge Case Scenarios
+    { question: "wallet overflow", answer: "Wallet balance cannot exceed service cost for a single booking; remainder paid online/cash 💵." },
+    { question: "bonus not applied", answer: "Bonus wallet applied automatically for next subscription only 🎁." },
+    { question: "wallet refund", answer: "Wallet adjustments made for canceled or failed bookings 🔄." },
+    { question: "cashback not received", answer: "Check if booking was eligible; contact support if cashback missing 💳." },
+    { question: "duplicate referral", answer: "Each referral rewards only applied once per friend up to 10 bookings ✨." },
+    { question: "booking conflict", answer: "Platform prevents duplicate bookings for same service and time slot 🚫." },
+    { question: "missed payment", answer: "Booking not confirmed if online payment fails; retry or use alternative payment 🔄." },
+    { question: "late reschedule", answer: "Late reschedules may incur partial fee deduction; wallet adjusted accordingly ⏰." },
+    { question: "partial cashback", answer: "Wallet usage capped by service amount; cannot exceed service price 💳." },
+    { question: "service not available", answer: "Select another time slot or professional if service unavailable 🗓️." },
+
+    // Additional Keywords
+    { question: "wallet balance", answer: "Shows total wallet amount for client cashback or professional earnings 💵." },
+    { question: "bonus wallet balance", answer: "Shows non-withdrawable bonus wallet available for next subscription 🎁." },
+    { question: "client wallet", answer: "Used for cashback from bookings and referrals; partially usable for next booking 💳." },
+    { question: "professional wallet", answer: "Earned from 1% service charge + 25% platform fee; withdrawable per rules 💼." },
+    { question: "wallet check", answer: "Check wallet in 'My Account' section for balance and transaction history 📊." },
+    { question: "wallet help", answer: "Contact support for wallet discrepancies or missing credits 📞." },
+    { question: "bonus wallet check", answer: "Check bonus wallet under subscription section; applied automatically for next subscription 🎁." },
+    { question: "cashback help", answer: "Contact support if cashback not credited to wallet 💳." },
+    { question: "referral help", answer: "Contact support if referral rewards not appearing in wallet 📞." },
+    { question: "wallet policy", answer: "Wallet usage follows platform rules: bonus vs regular wallet, withdrawal limits, booking rules 💼." },
+
+    // Common Keyword Variations
+    { question: "earn wallet", answer: "Earn wallet credits through bookings, platform fees, and referral program 💵." },
+    { question: "use wallet", answer: "Wallet credits can be used partially for next booking or subscription payment 💳." },
+    { question: "withdraw wallet", answer: "Withdrawable wallet must exceed 200 SAR; 5% charge applies 💼." },
+    { question: "bonus wallet use", answer: "Bonus wallet only for subscription purchases; cannot withdraw 🎁." },
+    { question: "referral wallet use", answer: "Referral rewards go to wallet and usable for booking or subscription 💳." },
+    { question: "booking wallet use", answer: "Partial wallet usage allowed; remaining paid via online/cash 💵." },
+    { question: "platform bonus", answer: "Professionals get bonus wallet on first subscription; clients get cashback on first booking ✨." },
+    { question: "first-time client", answer: "First-time client gets 40% cashback on online payment 💰." },
+    { question: "subsequent client", answer: "From second booking onward, earn 10% up to 10 SAR or 5% assured cashback 💳." },
+    { question: "booking edge case", answer: "Platform handles wallet usage, payment failure, duplicate bookings, and missing cashback automatically 🔄." },
+    
+    // Greetings & Common Phrases
+    { question: "hey there", answer: "Hey there! 👋 How can we make your day more beautiful today?" },
+    { question: "good day", answer: "Good day! 🌞 Explore our beauty services and professionals ✨." },
+    { question: "welcome", answer: "Welcome to Beauty Galaxies! 💖 How can we assist you today?" },
+    { question: "how is it going", answer: "All good here! 😄 How can I help you with your booking or services?" },
+    { question: "what's up", answer: "Hello! 👋 Ready to book a beauty service or explore professionals?" },
+    { question: "greetings", answer: "Greetings! 🌟 Find the perfect professional for your beauty needs." },
+
+    // General Platform Questions
+    { question: "what is beauty galaxies", answer: "Beauty Galaxies is a platform to book professional beauty services online ✨." },
+    { question: "how does it work", answer: "Clients browse services, select professionals, book online or pay cash, and earn wallet cashback 💳." },
+    { question: "services available", answer: "Hair, makeup, nails, skincare, spa, and more 💇‍♀️💅." },
+    { question: "professional registration", answer: "Professionals register, complete profile, and purchase subscription to appear on platform 💼." },
+    { question: "client registration", answer: "Clients sign up using Google or email to book services 📝." },
+    { question: "payment methods", answer: "Online payment or cash on service; wallet cashback and handling fees apply 💵." },
+    { question: "subscription cost", answer: "Subscription fees vary; first-time subscription gives 50 SAR bonus 🎁." },
+    { question: "subscription renewal", answer: "Renew subscription using bonus wallet or online payment 💳." },
+
+    // Common Day-to-Day Questions
+    { question: "hours of operation", answer: "Our platform is online 24/7 for bookings; professionals have individual schedules ⏰." },
+    { question: "how to book", answer: "Sign in → choose service → select professional → pick date/time → pay → confirm 📅." },
+    { question: "how to cancel", answer: "Cancel bookings before service date in 'My Bookings'; refunds processed as per rules 🔙." },
+    { question: "reschedule service", answer: "Reschedule appointments from 'My Bookings' before service time 🔄." },
+    { question: "contact support", answer: "Reach support at support@beautygalaxies.com or +91 9876543210 📧📞." },
+    { question: "feedback", answer: "Submit feedback after service to help improve platform and professional quality 🌟." },
+    { question: "ratings", answer: "Rate professionals after service completion ⭐." },
+    { question: "reviews", answer: "Leave reviews to guide other clients about professional services 🌟." },
+    { question: "offers", answer: "Check platform for promotional offers, subscription benefits, and referral rewards ✨." },
+    { question: "promotions", answer: "Professionals may be featured in promotions; clients can get cashback and referral bonuses 💰." },
+
+    // Miscellaneous Long-Tail Keywords
+    { question: "how to use wallet", answer: "Wallet credits can partially cover bookings or subscriptions; remaining paid online or cash 💳." },
+    { question: "difference bonus wallet and wallet", answer: "Bonus wallet = non-withdrawable, only for subscription. Regular wallet = withdrawable or for booking use 💼." },
+    { question: "how to earn cashback", answer: "Clients earn cashback for first-time booking and subsequent bookings, plus referrals 💰." },
+    { question: "how to earn referral rewards", answer: "Share your referral code; earn wallet credits when friends make bookings 🎉." },
+    { question: "how to withdraw wallet", answer: "Withdraw when balance exceeds 200 SAR; 5% withdrawal fee applies 💳." },
+    { question: "what is platform fee", answer: "11 SAR per booking + 2.9 SAR payment gateway fee; part of professional wallet share 💼." },
+    { question: "how is payment transferred", answer: "Service charge minus 1% transferred to professional bank; 1% + 25% platform fee to wallet 💵." },
+    { question: "what if payment fails", answer: "Booking not confirmed; retry online or choose cash payment 🔄." },
+    { question: "how to apply bonus wallet", answer: "Automatically applied for next subscription; cannot be withdrawn 🎁." },
+    { question: "what is first booking bonus", answer: "Clients get 40% cashback on first booking online; credited to wallet 💳." },
+    { question: "what is subsequent booking bonus", answer: "From second booking onwards: 10% up to 10 SAR scratch card or 5% assured cashback 💵." },
+
+    // Edge Case Questions
+    { question: "booking conflict resolution", answer: "Platform prevents duplicate bookings; choose available slot or professional 🚫." },
+    { question: "wallet discrepancy", answer: "Contact support if wallet balance is incorrect after service or referral 💳." },
+    { question: "bonus not received", answer: "Ensure first subscription completed; bonus wallet credited automatically 🎁." },
+    { question: "cashback not received", answer: "Check booking eligibility; contact support if cashback missing 💰." },
+    { question: "referral not applied", answer: "Referral rewards credited only after referred client completes booking 📲." },
+    { question: "service unavailable", answer: "Select another professional or time slot if service not available 🗓️." },
+    { question: "late cancellation", answer: "Late cancellations may result in partial refund or wallet adjustment ⏰." },
+    { question: "missed appointment", answer: "No-show policy applies; wallet and fees adjusted accordingly 🚫." },
+    { question: "edit booking", answer: "Bookings can be edited before service date; follow platform rules 🔄." },
+    { question: "payment help", answer: "Support available for online, cash, wallet, or subscription payment issues 📞." },
+
+    // Final Miscellaneous Keywords
+    { question: "platform guide", answer: "Check FAQ or chat support for step-by-step guide on booking, wallet, and subscriptions 💡." },
+    { question: "tips for clients", answer: "Sign in, choose trusted professionals, check reviews, use wallet and referral rewards wisely 🌟." },
+    { question: "tips for professionals", answer: "Complete profile, maintain service quality, subscribe to appear on platform, and earn wallet credits 💼." },
+    { question: "how to check booking history", answer: "Go to 'My Bookings' section to see upcoming and past appointments 📊." },
+    { question: "how to contact professional", answer: "Messaging or contact options available after booking confirmation 💌." },
+    { question: "how to update profile", answer: "Edit personal or service details in 'My Account' section 📝." },
+    { question: "platform features", answer: "Services listing, professional profiles, wallet system, cashback, referrals, and subscription benefits ✨." },
+    { question: "what is cash handling fee", answer: "5 SAR applied for cash payments; professionals adjust wallet accordingly 💵." },
+    { question: "how to use scratch card", answer: "Scratch card cashback applied automatically for eligible bookings 💳." },
+    { question: "platform contact", answer: "Reach support at support@beautygalaxies.com or call +91 9876543210 📧📞." }
+];
+export default faq;

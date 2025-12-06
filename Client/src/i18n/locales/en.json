@@ -1,0 +1,216 @@
+  {
+    "nav": {
+      "book": "Book",
+      "womenService": "Women Service",
+      "about": "About Us",
+      "ourMembers": "Our Members",
+      "plan": "Plan",
+      "contact": "Contact Us",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "brand": "Beauty Galaxies"
+    },
+    "hero": {
+      "heroTitle": "Glam Up With Professional Makeup Artists",
+      "heroSubtitle": "Discover the secrets of professional makeup. Unlock exclusive tutorials, tips, and book top artists for your events.",
+      "bookAppointment": "Book Appointment",
+      "becomeMember": "Become a Member",
+      "videoTitle": "Makeup Tutorial",
+      "shareNotSupported": "Share feature is not supported in your browser."
+    },
+    "about": {
+      "title": "About",
+      "brand": "Beauty Galaxies",
+      "subtitle": "At Beauty Galaxies, we believe makeup is more than just a look — it’s an art, a confidence booster, and a way to shine. Our mission is to connect you with top beauty artists, tutorials, and services that bring out your best self.",
+      "features": {
+        "passionTitle": "Passion for Beauty",
+        "passionDesc": "We’re dedicated to helping you embrace self-love through professional beauty services.",
+        "expertTitle": "Expert Artists",
+        "expertDesc": "Our talented makeup artists are handpicked to ensure world-class service for every client.",
+        "happinessTitle": "Client Happiness",
+        "happinessDesc": "Your satisfaction and confidence matter most. We go the extra mile to make you smile."
+      },
+      "cta": "Join Our Community"
+    },
+    "contact": {
+      "heading": "Contact Us",
+      "subHeading": "Get in <1>Touch</1>",
+      "description": "Have a question, suggestion, or want to book an appointment? We’d love to hear from you! Fill out the form or reach us through the details below.",
+      "firstname": "First Name",
+      "lastname": "Last Name",
+      "email": "Email",
+      "message": "Message",
+      "button": "Send Message"
+    },
+    
+    "login": {
+      "heading": "Welcome Back 👋",
+      "subheading": "Login to continue your journey.",
+      "button": "Login",
+      "google": "Login with Google",
+      "noAccount": "Don’t have an account?",
+      "switchToSignup": "Sign Up"
+    },
+    "signup": {
+      "heading": "Join Us ✨",
+      "subheading": "Create an account to get started.",
+      "button": "Sign Up",
+      "google": "Sign Up with Google",
+      "fullname": "Full Name",
+      "confirmPassword": "Confirm Password",
+      "hasAccount": "Already have an account?",
+      "switchToLogin": "Login",
+      "phone": "Phone Number",
+      "gender": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"}
+    },
+    "common": {
+      "email": "Email",
+      "password": "Password",
+      "or": "or",
+      "welcome": "Welcome"
+    },
+    "plans": {
+      "heading": "Our Plans",
+      "subheading": "Choose the plan that fits your needs.",
+      "basic": {
+        "title": "Basic",
+        "price": "500 SAR / 3 months",
+        "features": ["Feature A", "Feature B", "Feature C"]
+      },
+      "pro": {
+        "title": "Pro",
+        "price": "800 SAR / 6 months",
+        "features": ["Everything in Basic", "Feature D", "Feature E", "Feature F"]
+      },
+      "enterprise": {
+        "title": "Enterprise",
+        "price": "1200 SAR / 12 months",
+        "features": ["All Pro Features", "Dedicated Support", "Custom Solutions"]
+      }
+    },
+    "values": {
+      "heading": "Our Values",
+      "items": [
+        {
+          "title": "Trust & Integrity",
+          "desc": "We believe in building relationships based on transparency, honesty, and mutual respect."
+        },
+        {
+          "title": "Innovation",
+          "desc": "We embrace creativity and forward-thinking ideas to deliver impactful solutions."
+        },
+        {
+          "title": "Passion",
+          "desc": "Our work is driven by passion, care, and dedication to excellence."
+        },
+        {
+          "title": "Collaboration",
+          "desc": "We grow stronger by working together and celebrating diverse perspectives."
+        }
+      ]
+    },
+    "map": {
+      "explore": "Explore",
+      "title": "Beauty Galaxies",
+      "description": "Unveil your radiance at Beauty Galaxies, the ultimate female wellness platform. Explore luxurious spa treatments, hairstyling, manicures, pedicures, and more. Book your visit today and indulge in beauty like never before!",
+      "cta": {
+        "book": "Book a Visit",
+        "learn": "Learn More"
+      }
+    },
+      "bookServicePage": {
+    "findYourService": "Find Your Service",
+    "browseProviders": "Browse and book from our top-rated providers.",
+    "searchPlaceholder": "Search by provider name, location, or service...",
+    "filters": "Filters",
+    "servicesOffered": "Services Offered",
+    "location": "Location",
+    "allLocations": "All Locations",
+    "servicesSelected": "{{count}} service selected",
+    "servicesSelected_plural": "{{count}} services selected",
+    "clearAll": "Clear All",
+    "noGallery": "No Gallery Images",
+    "verifiedProvider": "Verified Provider",
+    "unnamedProvider": "Unnamed Provider",
+    "noTagline": "No tagline provided",
+    "open": "Open",
+    "checkAvailability": "Check availability",
+    "bookNow": "Book Now",
+    "showingResults": "Showing {{showing}} of {{total}} providers",
+    "clearAllFilters": "Clear all filters",
+    "noProvidersFound": "No Service Providers Found",
+    "adjustSearch": "Try adjusting your search criteria or filters.",
+    "checkBackLater": "Check back later for new service providers.",
+    "clearSearch": "Clear Search",
+    "locations": {
+      "newYork": "New York",
+      "losAngeles": "Los Angeles",
+      "chicago": "Chicago",
+      "miami": "Miami",
+      "houston": "Houston",
+      "phoenix": "Phoenix"
+    },
+    "days": {
+      "monday": "Mon",
+      "tuesday": "Tue",
+      "wednesday": "Wed",
+      "thursday": "Thu",
+      "friday": "Fri",
+      "saturday": "Sat",
+      "sunday": "Sun"
+    },
+    "commonBooking": {
+      "loading": "Loading...",
+      "somethingWentWrong": "Something went wrong!!"
+    }
+  },
+  
+  "footer": {
+    "company": "Company",
+    "legalSupport": "Legal & Support",
+    "connectWithUs": "Connect With Us",
+    "followUs": "Follow us on social media",
+    "copyright": "© 2024 Beauty Galaxies. Made with",
+    "allRightsReserved": "All rights reserved.",
+    "companyLinks": {
+      "aboutUs": "About Us",
+      "ourVision": "Our Vision",
+      "ourMission": "Our Mission",
+      "leadershipTeam": "Leadership Team",
+      "careers": "Careers",
+      "workWithUs": "Work With Us",
+      "provider": "Provider",
+      "newsUpdates": "News & Updates"
+    },
+    "legalLinks": {
+      "termsConditions": "Terms & Conditions",
+      "privacyPolicy": "Privacy Policy",
+      "cookiePolicy": "Cookie Policy",
+      "refundPolicy": "Refund Policy",
+      "shippingPolicy": "Shipping Policy",
+      "contactUs": "Contact Us",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "socialLinks": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "github": "GitHub"
+    },
+    "contact": {
+      "email": "hello@company.com",
+      "phone": "+1 (555) 123-4567",
+      "address": "123 Innovation St, Tech City"
+    },
+    "bottomLinks": {
+      "sitemap": "Sitemap",
+      "accessibility": "Accessibility"
+    }
+  }
+}

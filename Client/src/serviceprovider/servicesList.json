@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "name": "Hair Styling",
+    "sub": [
+      { "id": 1, "name": "Classic Cut" },
+      { "id": 2, "name": "Layered Styling" },
+      { "id": 3, "name": "Bridal Hair" }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Skin Care",
+    "sub": [
+      { "id": 4, "name": "Basic Facial" },
+      { "id": 5, "name": "Deep Cleanse" },
+      { "id": 6, "name": "Anti-Aging Treatment" }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Make Up",
+    "sub": [
+      { "id": 7, "name": "Part Makeup" },
+      { "id": 8, "name": "Bridal Makeup" },
+      { "id": 9, "name": "Casual Look" }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Spa",
+    "sub": [
+      { "id": 10, "name": "Moroccan Indigo Bath" },
+      { "id": 11, "name": "Dead Sea Mud Body Scrub" },
+      { "id": 12, "name": "60 Min Relaxing Massage" }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Photography",
+    "sub": [
+      { "id": 13, "name": "Normal Photography" },
+      { "id": 14, "name": "Special Photography" }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Nail Care",
+    "sub": [
+      { "id": 15, "name": "Manicure" },
+      { "id": 16, "name": "Pedicure" },
+      { "id": 17, "name": "Nail Art" }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Hair Coloring",
+    "sub": [
+      { "id": 18, "name": "Full Color" },
+      { "id": 19, "name": "Highlights" },
+      { "id": 20, "name": "Balayage" }
+    ]
+  }
+]

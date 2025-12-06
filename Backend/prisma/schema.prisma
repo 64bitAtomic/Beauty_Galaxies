@@ -1,0 +1,457 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(100)
+  email         String   @unique @db.VarChar(150)
+  phone         String?  @unique @db.VarChar(20)
+  role          Role     @default(CUSTOMER)
+  passwordHash  String?  @map("password_hash") @db.VarChar(255)
+  avatarUrl     String?  @default("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRadJ-YmNxJTg6v9iO22fzR_65KenYJHFB5zg&s") @map("avatar_url") @db.VarChar(500)
+  address1      String?  @db.VarChar(255)
+  address2      String?  @db.VarChar(255)
+  createdAt     DateTime @default(now()) @map("created_at")
+  whatsapp      String?  @db.VarChar(20)
+  bookings      Bookings[]
+  reviews       Review[]
+  reviewHelpful ReviewHelpful[]
+  Dispute      Dispute[]
+  @@map("clients")
+
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  fullname  String   @db.VarChar(150)
+  email     String   @unique @db.VarChar(150)
+  password  String   @db.VarChar(255)
+  role      Role     @default(SUPERADMIN)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("admins")
+}
+
+// Schema update
+model availability {
+  id          Int                       @id @default(autoincrement())
+  user_id     Int?
+  day_of_week availability_day_of_week?
+  start_time  String?                   @db.VarChar(10)
+  end_time    String?                   @db.VarChar(10)
+  is_active   Boolean?                  @default(true)
+}
+
+// Naya model for individual time slots
+model time_slots {
+  id          Int      @id @default(autoincrement())
+  user_id     Int?
+  day_of_week availability_day_of_week?
+  date        DateTime?  // Specific date (for exceptions)
+  start_time  String     @db.VarChar(10)
+  end_time    String     @db.VarChar(10)
+  is_active   Boolean    @default(true)
+  max_customers Int      @default(1)
+  booked_count  Int      @default(0)
+  is_blocked    Boolean  @default(false)
+  reason        String?
+  created_at  DateTime   @default(now())
+  updated_at  DateTime   @updatedAt
+}
+
+model paymenttransaction {
+  id                Int                       @id @default(autoincrement())
+  fortId            String?
+  serviceProviderId Int
+  planHistoryId     Int?
+  amount            Float
+  currency          String                    @default("SAR")
+  status            paymenttransaction_status @default(PENDING)
+  paymentMethod     String?
+  responseCode      String?
+  responseMessage   String?
+  fortRequestData   Json?
+  fortResponseData  Json?
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime
+  planhistory       PlanHistory?              @relation(fields: [planHistoryId], references: [id], map: "PaymentTransaction_planHistoryId_fkey")
+  serviceprovider   serviceprovider           @relation(fields: [serviceProviderId], references: [id], map: "PaymentTransaction_serviceProviderId_fkey")
+
+  @@index([planHistoryId], map: "PaymentTransaction_planHistoryId_fkey")
+  @@index([serviceProviderId], map: "PaymentTransaction_serviceProviderId_fkey")
+}
+
+model plan {
+  id             Int           @id @default(autoincrement())
+  price          Float
+  createdAt      DateTime      @default(now())
+  description    String?
+  durationMonths Int
+  name           String
+  updatedAt      DateTime
+  planhistory    PlanHistory[]
+}
+
+
+
+model PlanHistory {
+  id               Int              @id @default(autoincrement())
+  serviceProviderId Int
+  serviceProvider  serviceprovider @relation("PlanHistorySubscribe",fields: [serviceProviderId], references: [id])
+  planId           Int
+  plan             plan             @relation(fields: [planId], references: [id])
+  startDate        DateTime
+  endDate          DateTime
+  status           planhistory_status       @default(ACTIVE)
+  appliedOfferId   Int?             // reference to ProviderOffer if applied
+  appliedOffer     provideroffer?   @relation("PlanSubscribe",fields: [appliedOfferId], references: [id])
+  discountApplied  Float?           // if COUPON applied
+  rewardPoints     Int?             // if REWARD applied
+  freeMonths       Int?             // from REWARD or OFFER
+  totalPaid        Float
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  PaymentTransaction paymenttransaction[]
+}
+
+model portfolioabout {
+  id          Int     @id @default(autoincrement())
+  user_id     Int?    @unique(map: "PortfolioAbout_user_id_key")
+  description String? @db.Text
+}
+
+model portfolioaward {
+  id          Int                      @id @default(autoincrement())
+  user_id     Int?
+  award_title String?                  @db.VarChar(255)
+  award_file  String?                  @db.VarChar(255)
+  file_type   portfolioaward_file_type @default(image)
+}
+
+model portfoliogallery {
+  id        Int     @id @default(autoincrement())
+  user_id   Int?
+  image_url String? @db.VarChar(255)
+}
+
+model provideroffer {
+  id              Int                      @id @default(autoincrement())
+  code            String                   @unique(map: "ProviderOffer_code_key")
+  description     String?
+  kind            provideroffer_kind
+  discountAmount  Float?
+  points          Int?
+  freeMonths      Int?
+  category        String?
+  visibility      provideroffer_visibility @default(PUBLIC)
+  targetUserId    Int?
+  targetUser      serviceprovider?         @relation("ProviderOfferTargetUser", fields: [targetUserId], references: [id])
+  startDate       DateTime                 @default(now())
+  endDate         DateTime
+  isDeleted       Boolean                  @default(false)
+  createdBy       Int?
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @default(now())
+  planhistory     PlanHistory[]            @relation("PlanSubscribe")
+
+  @@index([endDate], map: "ProviderOffer_endDate_idx")
+  @@index([kind], map: "ProviderOffer_kind_idx")
+  @@index([targetUserId], map: "ProviderOfferTargetUser")
+  @@index([visibility], map: "ProviderOffer_visibility_idx")
+}
+
+
+model serviceprovider {
+  id                 Int                          @id @default(autoincrement())
+  fullname           String
+  email              String                       @unique(map: "ServiceProvider_email_key")
+  contact            String?
+  password           String?
+  providerType       serviceprovider_providerType @default(MANUAL)
+  createdAt          DateTime                     @default(now())
+  status             serviceprovider_status?      @default(REQUESTED)
+  offers             provideroffer[]              @relation("ProviderOfferTargetUser")
+  paymenttransaction paymenttransaction[] 
+  planhistory        PlanHistory[]                @relation("PlanHistorySubscribe")
+  ServiceReward      ServiceReward[]
+}
+
+model serviceproviderprofilepage {
+  id              Int                                @id @default(autoincrement())
+  tagline         String                             @db.VarChar(350)
+  profile_picture String?                            @db.VarChar(255)
+  business_name   String                             @db.VarChar(255)
+  contact_1       String                             @db.VarChar(50)
+  contact_2       String?                            @db.VarChar(50)
+  whatsapp        String?                            @db.VarChar(50)
+  email           String?                            @unique(map: "ServiceProviderProfilePage_email_key") @db.VarChar(100)
+  street          String                             @db.VarChar(255)
+  area            String                             @db.VarChar(100)
+  city            String                             @db.VarChar(100)
+  state           String                             @db.VarChar(100)
+  country         String                             @db.VarChar(100)
+  postal_code     String                             @db.VarChar(20)
+  home_services   Boolean?                           @default(false)
+  is_subcribed    Boolean?                           @default(false)
+  is_verified     Boolean?                           @default(false)
+  payment         Boolean?                           @default(false)
+  status          serviceproviderprofilepage_status? @default(REQUESTED)
+  Bokkings        Bookings[]
+  reviews         Review[]
+
+  avgRating       Float?                            @default(0)
+  totalReviews    Int?                              @default(0) 
+  
+}
+
+enum Role {
+  CUSTOMER        @map("customer")
+  TECHNICIAN      @map("technician")
+  ADMIN           @map("admin")
+  SUPERADMIN      @map("superadmin")
+  CHIEF_EXECUTIVE @map("Chief Executive")
+}
+
+enum availability_day_of_week {
+  Monday
+  Tuesday
+  Wednesday
+  Thursday
+  Friday
+  Saturday
+  Sunday
+}
+
+enum provideroffer_kind {
+  OFFER
+  COUPON
+  REWARD
+}
+
+enum portfolioaward_file_type {
+  image
+  pdf
+}
+
+enum planhistory_status {
+  ACTIVE
+  CANCELED
+  EXPIRED
+}
+
+enum serviceprovider_providerType {
+  MANUAL
+  GOOGLE
+}
+
+enum paymenttransaction_status {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELED
+}
+
+enum serviceprovider_status {
+  REQUESTED
+  ACCEPTED
+  REJECTED
+  BLOCKED
+}
+
+enum provideroffer_visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum serviceproviderprofilepage_status {
+  REQUESTED
+  ACCEPTED
+  REJECTED
+  BLOCKED
+}
+
+enum RewardType {
+  SEASONAL
+  LIMIT
+}
+
+enum DiscountType {
+  SAR
+  PERCENTAGE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  PAID
+  CANCELLED
+  COMPLETED
+}
+
+enum DisputeStatus {
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+
+// New Service Model
+model Service {
+  id          Int              @id @default(autoincrement())
+  name        String
+  subcategories Subcategory[]
+  userServices  UserService[]
+}
+
+model Subcategory {
+  id          Int              @id @default(autoincrement())
+  name        String
+  service_id  Int
+  service     Service          @relation(fields: [service_id], references: [id])
+  userSubcats UserSubcategory[]
+}
+
+model UserService {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  service_id  Int
+  amount      Float
+  service     Service  @relation(fields: [service_id], references: [id])
+
+  @@unique([user_id,service_id])
+}
+
+model UserSubcategory {
+  id              Int      @id @default(autoincrement())
+  user_id         Int
+  subcategory_id  Int
+  amount          Float
+  subcategory     Subcategory  @relation(fields: [subcategory_id], references: [id])
+
+  @@unique([user_id,subcategory_id])
+}
+
+model CustomService {
+  id        Int     @id @default(autoincrement())
+  user_id   Int
+  name      String
+  amount    Float
+  CustomSubcategory CustomSubcategory[]
+}
+
+model CustomSubcategory {
+  id                 Int     @id @default(autoincrement())
+  user_id            Int
+  custom_service_id  Int
+  name               String
+  amount             Float
+  customService      CustomService @relation(fields: [custom_service_id], references: [id])
+}
+
+
+model ServiceReward {
+  id               Int          @id @default(autoincrement())
+  serviceProvider  serviceprovider @relation(fields: [providerId], references: [id])
+  providerId       Int
+  title            String
+  description      String?
+  rewardType       RewardType
+  discountType     DiscountType
+  discountValue    Float
+  minBookingAmount Float?       // only for LIMIT type
+  startDate        DateTime?    // only for SEASONAL type
+  endDate          DateTime?    // only for SEASONAL type
+  isActive         Boolean      @default(true)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@unique([providerId, title]) // 👈 combo unique constraint
+}
+
+model Bookings {
+  id                  Int              @id @default(autoincrement())
+  clientId            Int
+  serviceProviderId   Int
+  bookingDate         DateTime
+  time                String
+  discount            Float
+  currency            String                       @default("SAR")
+  provider            String
+  requiresHomeService Boolean
+  totalAmount         Float
+  bookingServices     BookingService[]
+  status              BookingStatus                @default(PENDING)
+  createdAt           DateTime                     @default(now())
+  updatedAt           DateTime                     @updatedAt
+  client              Client                       @relation(fields: [clientId], references: [id])
+
+  serviceProvider     serviceproviderprofilepage   @relation(fields: [serviceProviderId], references: [id])
+  reviews             Review[]
+}
+
+model BookingService {
+  id          Int      @id @default(autoincrement())
+  namw        String
+  amount      Float
+  isOffered   Boolean
+  bookingId   Int
+  booking     Bookings  @relation(fields: [bookingId], references: [id])
+
+  @@index([bookingId])
+}
+
+model Dispute {
+  id           Int       @id @default(autoincrement())
+  Client       Client    @relation(fields: [userId], references: [id])
+  userId       Int
+  subject      String
+  description  String
+  status       DisputeStatus @default(PENDING)
+  adminReply   String?   // Optional, admin can fill this later
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Review {
+  id                     Int       @id @default(autoincrement())
+  serviceProviderPageId  Int
+  serviceProviderPage    serviceproviderprofilepage @relation(fields: [serviceProviderPageId], references: [id])
+  bookingId              Int?      // optional, used to mark Verified Purchase
+  booking                Bookings? @relation(fields: [bookingId], references: [id])
+  userId                 Int
+  user                   Client    @relation(fields: [userId], references: [id])
+  rating                 Int       @default(5) // 1..5
+  title                  String?   @db.VarChar(200)
+  comment                String    @db.Text
+  charCount              Int
+  isVerified             Boolean   @default(false) // true if booking exists and completed
+  helpfulCount           Int       @default(0)
+  notHelpfulCount        Int       @default(0)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  ReviewHelpful          ReviewHelpful[]
+
+  @@index([serviceProviderPageId])
+  @@index([userId])
+}
+
+model ReviewHelpful {
+  id        Int     @id @default(autoincrement())
+  reviewId  Int
+  review    Review  @relation(fields: [reviewId], references: [id])
+  userId    Int
+  user      Client  @relation(fields: [userId], references: [id])
+  isHelpful Boolean
+  createdAt DateTime @default(now())
+
+  @@unique([reviewId, userId]) // one vote per user per review
+}

@@ -1,0 +1,22 @@
+{
+  "Hair Styling": [
+    { "name": "Classic Cut", "price": "100 SAR", "img": "./Assets/hairdry.jpg" },
+    { "name": "Layered Styling", "price": "150 SAR", "img": "./Assets/hairdry.jpg" },
+    { "name": "Bridal Hair", "price": "250 SAR", "img": "./Assets/hairdry.jpg" }
+  ],
+  "Skin Care": [
+    { "name": "Basic Facial", "price": "120 SAR", "img": "./Assets/spa.jpg" },
+    { "name": "Anti-Aging Treatment", "price": "200 SAR", "img": "./Assets/spa.jpg" },
+    { "name": "Deep Cleanse", "price": "180 SAR", "img": "./Assets/spa.jpg" }
+  ],
+  "Make Up": [
+    { "name": "Party Makeup", "price": "180 SAR", "img": "./Assets/makeup.jpg" },
+    { "name": "Bridal Makeup", "price": "350 SAR", "img": "./Assets/makeup.jpg" },
+    { "name": "Casual Look", "price": "120 SAR", "img": "./Assets/makeup.jpg" }
+  ],
+  "Spa": [
+    { "name": "Moroccan Indigo Bath", "price": "390 SAR", "img": "./Assets/makeup2.jpg" },
+    { "name": "Dead Sea Mud Body Scrub", "price": "350 SAR", "img": "./Assets/makeup2.jpg" },
+    { "name": "60 Min Relaxing Massage", "price": "220 SAR", "img": "./Assets/makeup2.jpg" }
+  ]
+}
